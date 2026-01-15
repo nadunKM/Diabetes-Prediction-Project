@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Risk Prediction App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 4px solid #667eea;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .content {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .section {
+            padding: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            border-left: 4px solid #667eea;
+            padding-left: 1rem;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .feature-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-card p {
+            opacity: 0.95;
+        }
+        
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #f5f5f5;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            transition: background 0.3s;
+        }
+        
+        .button:hover {
+            background: #764ba2;
+        }
+        
+        .button.secondary {
+            background: #6c757d;
+        }
+        
+        .button.secondary:hover {
+            background: #5a6268;
+        }
+        
+        .get-started {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .get-started h2 {
+            color: white;
+            border: none;
+            padding: 0;
+            margin-bottom: 1rem;
+        }
+        
+        .get-started p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        
+        .nav-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .metric-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .metric-item {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .metric-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-value {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏥 Diabetes Risk Prediction App</h1>
+        <p>AI-powered diabetes risk assessment tool</p>
+    </header>
+    
+    <div class="container">
+        <div class="content">
+            <!-- Overview Section -->
+            <div class="section">
+                <h2>📋 Overview</h2>
+                <p>A state-of-the-art machine learning application that predicts diabetes risk based on comprehensive health and lifestyle data. Built with Streamlit and scikit-learn, this tool provides instant, personalized risk assessments with educational insights.</p>
+                
+                <div class="warning-box">
+                    <strong>⚠️ Medical Disclaimer:</strong> This application is for informational purposes only and should not replace professional medical diagnosis or treatment. Always consult with a qualified healthcare professional.
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h4>🎯 Intelligent Predictions</h4>
+                        <p>Advanced Random Forest model trained on comprehensive health data</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🌍 Flexible Units</h4>
+                        <p>Enter data in metric or imperial units - automatic conversion</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📊 Detailed Analysis</h4>
+                        <p>Get comprehensive health metrics and risk indicators</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💡 Educational Content</h4>
+                        <p>Learn about health metrics and diabetes risk factors</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Features Section -->
+            <div class="section">
+                <h2>✨ Key Features</h2>
+                <ul style="margin-left: 2rem;">
+                    <li>Interactive health assessment form</li>
+                    <li>Automatic BMI and metabolic calculations</li>
+                    <li>Support for multiple measurement units</li>
+                    <li>Real-time risk probability calculation</li>
+                    <li>Comprehensive health metrics summary</li>
+                    <li>Personalized recommendations</li>
+                    <li>Reference health metrics guide</li>
+                </ul>
+            </div>
+            
+            <!-- Required Information Section -->
+            <div class="section">
+                <h2>📝 Health Information Collected</h2>
+                
+                <h3>Personal Information</h3>
+                <table>
+                    <tr>
+                        <th>Field</th>
+                        <th>Range</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>Age</td>
+                        <td>18-120 years</td>
+                        <td>Your current age</td>
+                    </tr>
+                    <tr>
+                        <td>Gender</td>
+                        <td>Male / Female</td>
+                        <td>Biological sex for risk assessment</td>
+                    </tr>
+                    <tr>
+                        <td>Poverty Level</td>
+                        <td>1.0-5.0</td>
+                        <td>Socioeconomic indicator (1=Low, 5=High)</td>
+                    </tr>
+                </table>
+                
+                <h3>Anthropometric Measurements</h3>
+                <table>
+                    <tr>
+                        <th>Measurement</th>
+                        <th>Units Supported</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>Height</td>
+                        <td>cm, inches, feet</td>
+                        <td>Used to calculate BMI and waist-to-height ratio</td>
+                    </tr>
+                    <tr>
+                        <td>Weight</td>
+                        <td>kg, lbs</td>
+                        <td>Used to calculate BMI</td>
+                    </tr>
+                    <tr>
+                        <td>Waist Circumference</td>
+                        <td>cm, inches</td>
+                        <td>Indicator of central obesity; used for obesity classification</td>
+                    </tr>
+                </table>
+                
+                <h3>Vital Signs</h3>
+                <table>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Normal Range</th>
+                        <th>Unit</th>
+                    </tr>
+                    <tr>
+                        <td>Systolic Blood Pressure</td>
+                        <td>&lt; 120</td>
+                        <td>mmHg</td>
+                    </tr>
+                    <tr>
+                        <td>Diastolic Blood Pressure</td>
+                        <td>&lt; 80</td>
+                        <td>mmHg</td>
+                    </tr>
+                </table>
+                
+                <h3>Laboratory Results</h3>
+                <table>
+                    <tr>
+                        <th>Test</th>
+                        <th>Units Supported</th>
+                        <th>Normal Range</th>
+                    </tr>
+                    <tr>
+                        <td>HbA1C (Glycated Hemoglobin)</td>
+                        <td>%</td>
+                        <td>&lt; 5.7%</td>
+                    </tr>
+                    <tr>
+                        <td>HDL Cholesterol</td>
+                        <td>mg/dL or mmol/L</td>
+                        <td>&gt; 40 (♂), &gt; 50 (♀)</td>
+                    </tr>
+                    <tr>
+                        <td>Triglycerides</td>
+                        <td>mg/dL or mmol/L</td>
+                        <td>&lt; 150 mg/dL</td>
+                    </tr>
+                </table>
+                
+                <h3>Medical & Lifestyle</h3>
+                <table>
+                    <tr>
+                        <th>Factor</th>
+                        <th>Assessment</th>
+                        <th>Risk Impact</th>
+                    </tr>
+                    <tr>
+                        <td>Hypertension</td>
+                        <td>Yes / No</td>
+                        <td>High blood pressure increases diabetes risk</td>
+                    </tr>
+                    <tr>
+                        <td>Smoking History</td>
+                        <td>100+ cigarettes</td>
+                        <td>Smoking impairs glucose metabolism</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- Model Section -->
+            <div class="section">
+                <h2>🤖 Machine Learning Model</h2>
+                
+                <h3>Algorithm & Parameters</h3>
+                <div class="info-box">
+                    <strong>Algorithm:</strong> Random Forest Classifier<br>
+                    <strong>Number of Trees:</strong> 100<br>
+                    <strong>Max Depth:</strong> 14<br>
+                    <strong>Max Features:</strong> 50%<br>
+                    <strong>Class Weight:</strong> Balanced (handles imbalanced data)
+                </div>
+                
+                <h3>Training Data</h3>
+                <p><strong>Source:</strong> NHANES (National Health and Nutrition Examination Survey)</p>
+                <p><strong>Preprocessing:</strong> Cleaned, normalized, and feature-engineered data</p>
+                
+                <h3>Features Used (13 Total)</h3>
+                <div class="metric-comparison">
+                    <div class="metric-item">
+                        <div class="metric-label">Age</div>
+                        <div class="metric-value">Years old</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Poverty Level</div>
+                        <div class="metric-value">Socioeconomic indicator</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Gender</div>
+                        <div class="metric-value">Male (1) / Female (0)</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">BMI</div>
+                        <div class="metric-value">Body Mass Index</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Systolic BP</div>
+                        <div class="metric-value">mmHg</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Diastolic BP</div>
+                        <div class="metric-value">mmHg</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">HbA1C</div>
+                        <div class="metric-value">Glycated hemoglobin %</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Hypertension</div>
+                        <div class="metric-value">Yes (1) / No (0)</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Smoking</div>
+                        <div class="metric-value">Yes (1) / No (0)</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Waist Circumference</div>
+                        <div class="metric-value">cm</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Obesity Status</div>
+                        <div class="metric-value">Yes (1) / No (0)</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">WHtR High</div>
+                        <div class="metric-value">Yes (1) / No (0)</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Insulin Sensitivity</div>
+                        <div class="metric-value">Log(TG:HDL)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Health Reference Section -->
+            <div class="section">
+                <h2>📊 Health Metrics Reference Guide</h2>
+                
+                <h3>Body Mass Index (BMI)</h3>
+                <table>
+                    <tr>
+                        <th>Category</th>
+                        <th>BMI Range</th>
+                        <th>Health Status</th>
+                    </tr>
+                    <tr>
+                        <td>Underweight</td>
+                        <td>&lt; 18.5</td>
+                        <td>Below normal weight</td>
+                    </tr>
+                    <tr>
+                        <td>Normal Weight</td>
+                        <td>18.5 - 24.9</td>
+                        <td>Healthy weight range</td>
+                    </tr>
+                    <tr>
+                        <td>Overweight</td>
+                        <td>25.0 - 29.9</td>
+                        <td>Above normal weight</td>
+                    </tr>
+                    <tr>
+                        <td>Obese Class I</td>
+                        <td>30.0 - 34.9</td>
+                        <td>Increased risk</td>
+                    </tr>
+                    <tr>
+                        <td>Obese Class II</td>
+                        <td>35.0 - 39.9</td>
+                        <td>High risk</td>
+                    </tr>
+                    <tr>
+                        <td>Obese Class III</td>
+                        <td>≥ 40.0</td>
+                        <td>Very high risk</td>
+                    </tr>
+                </table>
+                
+                <h3>Blood Pressure Categories</h3>
+                <table>
+                    <tr>
+                        <th>Category</th>
+                        <th>Systolic (mmHg)</th>
+                        <th>Diastolic (mmHg)</th>
+                    </tr>
+                    <tr>
+                        <td>Normal</td>
+                        <td>&lt; 120</td>
+                        <td>AND &lt; 80</td>
+                    </tr>
+                    <tr>
+                        <td>Elevated</td>
+                        <td>120-129</td>
+                        <td>AND &lt; 80</td>
+                    </tr>
+                    <tr>
+                        <td>High BP Stage 1</td>
+                        <td>130-139</td>
+                        <td>OR 80-89</td>
+                    </tr>
+                    <tr>
+                        <td>High BP Stage 2</td>
+                        <td>≥ 140</td>
+                        <td>OR ≥ 90</td>
+                    </tr>
+                </table>
+                
+                <h3>HbA1C Categories</h3>
+                <table>
+                    <tr>
+                        <th>Category</th>
+                        <th>HbA1C Range</th>
+                        <th>Indication</th>
+                    </tr>
+                    <tr>
+                        <td>Normal</td>
+                        <td>&lt; 5.7%</td>
+                        <td>Normal glucose control</td>
+                    </tr>
+                    <tr>
+                        <td>Prediabetes</td>
+                        <td>5.7% - 6.4%</td>
+                        <td>Increased diabetes risk</td>
+                    </tr>
+                    <tr>
+                        <td>Diabetes</td>
+                        <td>≥ 6.5%</td>
+                        <td>Likely diabetes diagnosis</td>
+                    </tr>
+                </table>
+                
+                <h3>Triglycerides & HDL</h3>
+                <table>
+                    <tr>
+                        <th>Marker</th>
+                        <th>Optimal</th>
+                        <th>Borderline</th>
+                        <th>High Risk</th>
+                    </tr>
+                    <tr>
+                        <td>Triglycerides</td>
+                        <td>&lt; 150 mg/dL</td>
+                        <td>150-199</td>
+                        <td>≥ 200</td>
+                    </tr>
+                    <tr>
+                        <td>HDL (♂)</td>
+                        <td>&gt; 40 mg/dL</td>
+                        <td>—</td>
+                        <td>&lt; 40</td>
+                    </tr>
+                    <tr>
+                        <td>HDL (♀)</td>
+                        <td>&gt; 50 mg/dL</td>
+                        <td>—</td>
+                        <td>&lt; 50</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- Quick Start Section -->
+            <div class="get-started">
+                <h2>🚀 Get Started</h2>
+                <p>Ready to assess your diabetes risk?</p>
+                <a href="#installation" class="button">View Installation Guide</a>
+                <a href="#" class="button secondary">View on GitHub</a>
+            </div>
+            
+            <!-- Installation Section -->
+            <div class="section" id="installation">
+                <h2>📦 Installation & Setup</h2>
+                
+                <h3>Prerequisites</h3>
+                <ul style="margin-left: 2rem;">
+                    <li>Python 3.8 or higher</li>
+                    <li>pip (Python package manager)</li>
+                    <li>Git (optional, for cloning)</li>
+                </ul>
+                
+                <h3>Step-by-Step Installation</h3>
+                <p><strong>1. Clone or download the repository</strong></p>
+                <div class="code-block">
+git clone https://github.com/yourusername/diabetes-prediction-app.git<br>
+cd diabetes-prediction-app
+                </div>
+                
+                <p><strong>2. Create a virtual environment</strong></p>
+                <div class="code-block">
+python -m venv venv<br>
+venv\Scripts\activate
+                </div>
+                
+                <p><strong>3. Install dependencies</strong></p>
+                <div class="code-block">
+pip install -r requirements.txt
+                </div>
+                
+                <p><strong>4. Train the model (if not already trained)</strong></p>
+                <div class="code-block">
+python train_model.py
+                </div>
+                
+                <p><strong>5. Run the Streamlit app</strong></p>
+                <div class="code-block">
+streamlit run streamlit_app.py
+                </div>
+                
+                <div class="info-box">
+                    The app will automatically open in your browser at <code>http://localhost:8501</code>
+                </div>
+            </div>
+            
+            <!-- Usage Section -->
+            <div class="section">
+                <h2>💡 How to Use</h2>
+                
+                <h3>Step 1: Enter Personal Information</h3>
+                <p>Provide your age and gender in the "Health Information" tab.</p>
+                
+                <h3>Step 2: Record Measurements</h3>
+                <p>Input your height, weight, and waist circumference. Choose your preferred units - the app will convert automatically!</p>
+                
+                <h3>Step 3: Provide Health Data</h3>
+                <p>Enter your blood pressure readings, HbA1C, cholesterol levels, and other health indicators.</p>
+                
+                <h3>Step 4: Review Your Summary</h3>
+                <p>Switch to the "Review & Predict" tab to see all calculated metrics.</p>
+                
+                <h3>Step 5: Get Your Prediction</h3>
+                <p>Click "Predict Diabetes Risk" to receive your personalized assessment.</p>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="section">
+                <h2>❓ Frequently Asked Questions</h2>
+                
+                <h3>Q: Can this replace my doctor's diagnosis?</h3>
+                <p><strong>A:</strong> No. This tool is for educational assessment only. Always consult with a healthcare professional for diagnosis and treatment decisions.</p>
+                
+                <h3>Q: What if I don't have a recent test result?</h3>
+                <p><strong>A:</strong> It's best to use recent measurements. If you have outdated data, consider scheduling a health checkup for accurate assessment.</p>
+                
+                <h3>Q: What units does the app support?</h3>
+                <p><strong>A:</strong> The app supports metric and imperial units:</p>
+                <ul style="margin-left: 2rem;">
+                    <li>Height: cm, inches, feet</li>
+                    <li>Weight: kg, lbs</li>
+                    <li>Waist: cm, inches</li>
+                    <li>Cholesterol: mg/dL, mmol/L</li>
+                </ul>
+                
+                <h3>Q: How accurate is the model?</h3>
+                <p><strong>A:</strong> The model is trained on comprehensive health data and provides probability-based assessments. Accuracy depends on input data quality and model training.</p>
+                
+                <h3>Q: How is my data handled?</h3>
+                <p><strong>A:</strong> This local Streamlit app doesn't store your personal data. Your information is only used for prediction during your session.</p>
+            </div>
+            
+            <!-- Resources Section -->
+            <div class="section">
+                <h2>📚 Resources & References</h2>
+                
+                <h3>External Links</h3>
+                <ul style="margin-left: 2rem;">
+                    <li><a href="https://www.cdc.gov/diabetes/" target="_blank">CDC Diabetes Information</a></li>
+                    <li><a href="https://www.cdc.gov/nchs/nhanes/index.htm" target="_blank">NHANES Dataset</a></li>
+                    <li><a href="https://docs.streamlit.io/" target="_blank">Streamlit Documentation</a></li>
+                    <li><a href="https://scikit-learn.org/" target="_blank">scikit-learn Library</a></li>
+                </ul>
+                
+                <h3>Health Information</h3>
+                <ul style="margin-left: 2rem;">
+                    <li>American Diabetes Association: Diabetes Prevention</li>
+                    <li>WHO: Diabetes Fact Sheets</li>
+                    <li>NIH: Diabetes Research</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 Diabetes Risk Prediction App. All rights reserved.</p>
+        <p>Built with ❤️ using Python, Streamlit, and scikit-learn</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">
+            <strong>Disclaimer:</strong> This tool is for informational purposes only and does not replace professional medical advice.
+        </p>
+        <div class="nav-links" style="margin-top: 1.5rem;">
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="mailto:support@example.com">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+</body>
+</html>
